@@ -1,0 +1,216 @@
+:root {
+  --bg: #0f1117;
+  --panel: #161a22;
+
+  --user: #4a90e2;
+
+  --text: #e6e6e6;
+  --muted: #888;
+
+  --glow: rgba(138, 125, 255, 0.35);
+}
+
+/* 🌈 EMOTION SYSTEM (ARIA STATE COLORS) */
+.chat-container.neutral {
+  --assistant: #8a7dff;
+  --glow: rgba(138, 125, 255, 0.35);
+}
+
+.chat-container.playful {
+  --assistant: #ff4fd8;
+  --glow: rgba(255, 79, 216, 0.35);
+}
+
+.chat-container.curious {
+  --assistant: #4fd8ff;
+  --glow: rgba(79, 216, 255, 0.35);
+}
+
+.chat-container.soft {
+  --assistant: #ffb86b;
+  --glow: rgba(255, 184, 107, 0.35);
+}
+
+.chat-container.calm {
+  --assistant: #a78bfa;
+  --glow: rgba(167, 139, 250, 0.35);
+}
+
+/* base page */
+body {
+  margin: 0;
+  font-family: "Inter", system-ui;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* container */
+.chat-container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: radial-gradient(circle at top, #151826, #0f1117);
+  transition: background 0.6s ease;
+}
+
+/* messages area */
+.messages {
+  flex: 1;
+  padding: 20px;
+  padding-bottom: 120px;
+  overflow-y: auto;
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* base bubble */
+.bubble {
+  position: relative;
+  max-width: 60%;
+  padding: 12px 16px;
+  border-radius: 18px;
+  line-height: 1.4;
+  font-size: 14px;
+  white-space: pre-wrap;
+
+  transition: all 0.25s ease;
+  animation: fadeIn 0.2s ease;
+}
+
+/* user bubble */
+.bubble.user {
+  align-self: flex-end;
+  background: var(--user);
+  color: white;
+  border-bottom-right-radius: 6px;
+}
+
+/* assistant bubble */
+.bubble.assistant {
+  align-self: flex-start;
+  background: var(--panel);
+  border: 1px solid color-mix(in srgb, var(--assistant) 30%, transparent);
+  border-bottom-left-radius: 6px;
+
+  box-shadow: 0 0 14px var(--glow);
+}
+
+/* subtle AI glow layer */
+.bubble.assistant::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  pointer-events: none;
+
+  background: radial-gradient(
+    circle at 30% 20%,
+    color-mix(in srgb, var(--assistant) 20%, transparent),
+    transparent 60%
+  );
+}
+
+/* typing bubble */
+.typing {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+/* typing dots */
+.dot {
+  width: 6px;
+  height: 6px;
+  background: var(--assistant);
+  border-radius: 50%;
+  animation: blink 1.4s infinite;
+}
+
+.dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes blink {
+  0%, 80%, 100% {
+    opacity: 0.2;
+    transform: scale(0.8);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* input positioning */
+.input-wrapper {
+  position: fixed;
+  bottom: 20px;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+/* input bar */
+.input-bar {
+  width: 60%;
+  max-width: 800px;
+  display: flex;
+  gap: 10px;
+
+  background: var(--panel);
+  padding: 12px;
+  border-radius: 18px;
+
+  border: 1px solid color-mix(in srgb, var(--assistant) 25%, transparent);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+
+  pointer-events: auto;
+
+  transition: all 0.3s ease;
+}
+
+/* input field */
+.input-bar input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 16px;
+}
+
+/* send button */
+.input-bar button {
+  background: var(--assistant);
+  border: none;
+  color: white;
+  padding: 8px 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.input-bar button:hover {
+  filter: brightness(1.1);
+  box-shadow: 0 0 12px var(--glow);
+}
+
+/* animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
